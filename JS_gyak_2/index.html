@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Gyak 2</title>
+</head>
+<body>
+    <h1>JS Gyak 2 Feladat</h1>
+
+    <button id="showPeople">Emberek adatai</button>
+    <div id="peopleDiv"></div>
+
+    <button id="showRandomNumber">Véletlen szám</button>
+    <div id="randomNumberDiv"></div>
+
+    <button id="showCars">Autók listája</button>
+    <div id="carsDiv"></div>
+
+    <button id="showDate">Aktuális dátum</button>
+    <div id="dateDiv"></div>
+
+    <script>
+        // Emberek objektum
+        const people = {
+            name: "Kiss Péter",
+            age: 30,
+            address: "Budapest, Fő utca 1."
+        };
+
+        // Autók tömb
+        const cars = [
+            { type: "Toyota", color: "piros", year: 2015 },
+            { type: "Ford", color: "kék", year: 2018 },
+            { type: "BMW", color: "fekete", year: 2020 }
+        ];
+
+        // Emberek adatai gomb eseménykezelő
+        document.getElementById('showPeople').addEventListener('click', () => {
+            const peopleDiv = document.getElementById('peopleDiv');
+            peopleDiv.textContent = `Név: ${people.name}, Életkor: ${people.age}, Lakcím: ${people.address}`;
+        });
+
+        // Véletlen szám gomb eseménykezelő
+        document.getElementById('showRandomNumber').addEventListener('click', () => {
+            const randomNumberDiv = document.getElementById('randomNumberDiv');
+            const randomNumber = Math.floor(Math.random() * 100) + 1; // 1-100 közötti véletlen szám
+            randomNumberDiv.textContent = `Véletlen szám: ${randomNumber}`;
+        });
+
+        // Autók listája gomb eseménykezelő
+        document.getElementById('showCars').addEventListener('click', () => {
+            const carsDiv = document.getElementById('carsDiv');
+            carsDiv.innerHTML = ""; // Töröljük a korábbi tartalmat
+            const ul = document.createElement('ul');
+            cars.forEach(car => {
+                const li = document.createElement('li');
+                li.textContent = `Típus: ${car.type}, Szín: ${car.color}, Évjárat: ${car.year}`;
+                ul.appendChild(li);
+            });
+            carsDiv.appendChild(ul);
+        });
+
+        // Aktuális dátum gomb eseménykezelő
+        document.getElementById('showDate').addEventListener('click', () => {
+            const dateDiv = document.getElementById('dateDiv');
+            const currentDate = new Date();
+            const formattedDate = currentDate.toLocaleDateString('hu-HU', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            dateDiv.textContent = `Aktuális dátum: ${formattedDate}`;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Űrlap Validáció</title>
+    <style>
+        .error {
+            color: red;
+            font-size: 0.9em;
+        }
+        .invalid {
+            background-color: #ffcccc;
+        }
+    </style>
+</head>
+<body>
+    <h1>JS Gyak 4</h1>
+    <form id="form">
+        <label for="name">Név:</label>
+        <input type="text" id="name" name="name" required>
+        <div class="error" id="nameError"></div>
+
+        <label for="birthDate">Születési dátum:</label>
+        <input type="date" id="birthDate" name="birthDate" required>
+        <div class="error" id="birthDateError"></div>
+
+        <label for="motherName">Anyja neve:</label>
+        <input type="text" id="motherName" name="motherName" required>
+        <div class="error" id="motherNameError"></div>
+
+        <label for="taj">TAJ szám:</label>
+        <input type="number" id="taj" name="taj" required>
+        <div class="error" id="tajError"></div>
+
+        <label>Neme:</label>
+        <label><input type="radio" name="gender" value="férfi"> Férfi</label>
+        <label><input type="radio" name="gender" value="nő"> Nő</label>
+        <div class="error" id="genderError"></div>
+
+        <h2>Lakcím</h2>
+        <label for="zip">Irányítószám:</label>
+        <input type="text" id="zip" name="zip" required>
+        <div class="error" id="zipError"></div>
+
+        <label for="city">Település:</label>
+        <input type="text" id="city" name="city" required>
+        <div class="error" id="cityError"></div>
+
+        <label for="street">Utca:</label>
+        <input type="text" id="street" name="street" required>
+        <div class="error" id="streetError"></div>
+
+        <label for="houseNumber">Házszám:</label>
+        <input type="number" id="houseNumber" name="houseNumber" required>
+        <div class="error" id="houseNumberError"></div>
+
+        <label for="additional">Lépcsőház, emelet:</label>
+        <input type="text" id="additional" name="additional">
+        <div class="error" id="additionalError"></div>
+
+        <button type="submit">Küldés</button>
+    </form>
+
+    <script>
+        document.getElementById('form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            let isValid = true;
+
+            // Reset errors
+            document.querySelectorAll('.error').forEach(el => el.textContent = '');
+            document.querySelectorAll('input').forEach(el => el.classList.remove('invalid'));
+
+            // Validate name
+            const name = document.getElementById('name');
+            if (name.value.trim().length < 10) {
+                isValid = false;
+                name.classList.add('invalid');
+                document.getElementById('nameError').textContent = 'A névnek legalább 10 karakter hosszúnak kell lennie.';
+            }
+
+            // Validate birth date
+            const birthDate = document.getElementById('birthDate');
+            if (!birthDate.value) {
+                isValid = false;
+                birthDate.classList.add('invalid');
+                document.getElementById('birthDateError').textContent = 'A születési dátum megadása kötelező.';
+            }
+
+            // Validate mother's name
+            const motherName = document.getElementById('motherName');
+            if (motherName.value.trim().length < 10) {
+                isValid = false;
+                motherName.classList.add('invalid');
+                document.getElementById('motherNameError').textContent = 'Az anyja neve legalább 10 karakter hosszú kell legyen.';
+            }
+
+            // Validate TAJ
+            const taj = document.getElementById('taj');
+            if (!/^\d{8}$/.test(taj.value)) {
+                isValid = false;
+                taj.classList.add('invalid');
+                document.getElementById('tajError').textContent = 'A TAJ számnak pontosan 8 számjegyből kell állnia.';
+            }
+
+            // Validate gender
+            const gender = document.querySelector('input[name="gender"]:checked');
+            if (!gender) {
+                isValid = false;
+                document.getElementById('genderError').textContent = 'Kérjük, válasszon nemet.';
+            }
+
+            // Validate zip
+            const zip = document.getElementById('zip');
+            if (!/^\d{4}$/.test(zip.value)) {
+                isValid = false;
+                zip.classList.add('invalid');
+                document.getElementById('zipError').textContent = 'Az irányítószámnak pontosan 4 számjegyből kell állnia.';
+            }
+
+            // Validate city
+            const city = document.getElementById('city');
+            if (city.value.trim().length < 2) {
+                isValid = false;
+                city.classList.add('invalid');
+                document.getElementById('cityError').textContent = 'A település neve legalább 2 karakter hosszú kell legyen.';
+            }
+
+            // Validate street
+            const street = document.getElementById('street');
+            if (street.value.trim().length < 2) {
+                isValid = false;
+                street.classList.add('invalid');
+                document.getElementById('streetError').textContent = 'Az utca neve legalább 2 karakter hosszú kell legyen.';
+            }
+
+            // Validate house number
+            const houseNumber = document.getElementById('houseNumber');
+            if (houseNumber.value < 1 || houseNumber.value.trim() === '') {
+                isValid = false;
+                houseNumber.classList.add('invalid');
+                document.getElementById('houseNumberError').textContent = 'A házszámnak legalább 1-nek kell lennie.';
+            }
+
+            if (isValid) {
+                alert('Űrlap sikeresen elküldve!');
+            }
+        });
+    </script>
+</body>
+</html>

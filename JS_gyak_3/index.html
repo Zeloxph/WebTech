@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Munkavállalói Űrlap</title>
+    <style>
+        .error {
+            color: red;
+            font-size: 0.9em;
+        }
+        .invalid {
+            border: 2px solid red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Munkavállalói Űrlap</h1>
+    <form id="employeeForm">
+        <label for="name">Név:</label>
+        <input type="text" id="name" name="name" required>
+        <div class="error" id="nameError"></div>
+
+        <label for="age">Életkor:</label>
+        <input type="number" id="age" name="age" required>
+        <div class="error" id="ageError"></div>
+
+        <label for="workplace">Munkahely:</label>
+        <input type="text" id="workplace" name="workplace" required>
+        <div class="error" id="workplaceError"></div>
+
+        <label for="salary">Fizetés (eFt):</label>
+        <input type="number" id="salary" name="salary" required>
+        <div class="error" id="salaryError"></div>
+
+        <label for="description">Munkaköri leírás:</label>
+        <textarea id="description" name="description" required></textarea>
+        <div class="error" id="descriptionError"></div>
+
+        <label for="education">Legmagasabb iskolai végzettség:</label>
+        <select id="education" name="education" required>
+            <option value="">Válasszon...</option>
+            <option value="általános iskola">Általános iskola</option>
+            <option value="érettségi">Érettségi</option>
+            <option value="főiskola">Főiskola (BSc)</option>
+            <option value="egyetem">Egyetem (MSc)</option>
+        </select>
+        <div class="error" id="educationError"></div>
+
+        <label>
+            <input type="checkbox" id="genderMale" name="gender" value="férfi">
+            Férfi
+        </label>
+        <label>
+            <input type="checkbox" id="genderFemale" name="gender" value="nő">
+            Nő
+        </label>
+        <div class="error" id="genderError"></div>
+
+        <button type="submit">Küldés</button>
+    </form>
+
+    <script>
+        document.getElementById('employeeForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            let isValid = true;
+
+            // Reset errors
+            document.querySelectorAll('.error').forEach(el => el.textContent = '');
+            document.querySelectorAll('input, textarea, select').forEach(el => el.classList.remove('invalid'));
+
+            // Validate name
+            const name = document.getElementById('name');
+            if (name.value.trim().length < 10) {
+                isValid = false;
+                name.classList.add('invalid');
+                document.getElementById('nameError').textContent = 'A névnek legalább 10 karakter hosszúnak kell lennie.';
+            }
+
+            // Validate age
+            const age = document.getElementById('age');
+            if (age.value < 0 || age.value > 120 || age.value.trim() === '') {
+                isValid = false;
+                age.classList.add('invalid');
+                document.getElementById('ageError').textContent = 'Az életkornak 0 és 120 között kell lennie.';
+            }
+
+            // Validate workplace
+            const workplace = document.getElementById('workplace');
+            if (workplace.value.trim().length < 5) {
+                isValid = false;
+                workplace.classList.add('invalid');
+                document.getElementById('workplaceError').textContent = 'A munkahely neve legalább 5 karakter hosszú kell legyen.';
+            }
+
+            // Validate salary
+            const salary = document.getElementById('salary');
+            if (salary.value < 200 || salary.value.trim() === '') {
+                isValid = false;
+                salary.classList.add('invalid');
+                document.getElementById('salaryError').textContent = 'A fizetésnek legalább 200 eFt-nak kell lennie.';
+            }
+
+            // Validate description
+            const description = document.getElementById('description');
+            if (description.value.trim().length < 200) {
+                isValid = false;
+                description.classList.add('invalid');
+                document.getElementById('descriptionError').textContent = 'A munkaköri leírásnak legalább 200 karakter hosszúnak kell lennie.';
+            }
+
+            // Validate education
+            const education = document.getElementById('education');
+            if (education.value === '') {
+                isValid = false;
+                education.classList.add('invalid');
+                document.getElementById('educationError').textContent = 'Kérjük, válasszon egy iskolai végzettséget.';
+            }
+
+            // Validate gender
+            const genderMale = document.getElementById('genderMale');
+            const genderFemale = document.getElementById('genderFemale');
+            if (!genderMale.checked && !genderFemale.checked) {
+                isValid = false;
+                document.getElementById('genderError').textContent = 'Kérjük, válasszon nemet.';
+            }
+
+            if (isValid) {
+                alert('Űrlap sikeresen elküldve!');
+            }
+        });
+    </script>
+</body>
+</html>

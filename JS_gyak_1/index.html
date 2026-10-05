@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diák Adatlap</title>
+    <style>
+        .error {
+            color: red;
+            font-size: 0.9em;
+        }
+        .invalid {
+            border: 2px solid red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Diák Adatlap</h1>
+    <form id="studentForm">
+        <label for="name">Név:</label>
+        <input type="text" id="name" name="name" required>
+        <div class="error" id="nameError"></div>
+
+        <label for="address">Lakcím:</label>
+        <input type="text" id="address" name="address" required>
+        <div class="error" id="addressError"></div>
+
+        <label for="age">Kor:</label>
+        <input type="number" id="age" name="age" required>
+        <div class="error" id="ageError"></div>
+
+        <label for="motherName">Anyja neve:</label>
+        <input type="text" id="motherName" name="motherName" required>
+        <div class="error" id="motherNameError"></div>
+
+        <label for="university">Egyetem neve:</label>
+        <input type="text" id="university" name="university" required>
+        <div class="error" id="universityError"></div>
+
+        <label for="faculty">Kar neve:</label>
+        <input type="text" id="faculty" name="faculty" required>
+        <div class="error" id="facultyError"></div>
+
+        <label for="major">Szak neve:</label>
+        <input type="text" id="major" name="major" required>
+        <div class="error" id="majorError"></div>
+
+        <label for="studentId">Diákigazolvány szám:</label>
+        <input type="text" id="studentId" name="studentId" required>
+        <div class="error" id="studentIdError"></div>
+
+        <label>
+            <input type="checkbox" id="terms" name="terms" required>
+            Elfogadom az adatkezelési szabályzatot
+        </label>
+        <div class="error" id="termsError"></div>
+
+        <button type="submit">Küldés</button>
+    </form>
+
+    <script>
+        document.getElementById('studentForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            let isValid = true;
+
+            // Reset errors
+            document.querySelectorAll('.error').forEach(el => el.textContent = '');
+            document.querySelectorAll('input').forEach(el => el.classList.remove('invalid'));
+
+            // Validate name
+            const name = document.getElementById('name');
+            if (name.value.trim() === '') {
+                isValid = false;
+                name.classList.add('invalid');
+                document.getElementById('nameError').textContent = 'A név megadása kötelező.';
+            }
+
+            // Validate address
+            const address = document.getElementById('address');
+            if (address.value.trim() === '') {
+                isValid = false;
+                address.classList.add('invalid');
+                document.getElementById('addressError').textContent = 'A lakcím megadása kötelező.';
+            }
+
+            // Validate age
+            const age = document.getElementById('age');
+            if (age.value < 18 || age.value > 100 || age.value.trim() === '') {
+                isValid = false;
+                age.classList.add('invalid');
+                document.getElementById('ageError').textContent = 'A kor csak 18 és 100 között lehet.';
+            }
+
+            // Validate mother's name
+            const motherName = document.getElementById('motherName');
+            if (motherName.value.trim() === '') {
+                isValid = false;
+                motherName.classList.add('invalid');
+                document.getElementById('motherNameError').textContent = 'Az anyja neve megadása kötelező.';
+            }
+
+            // Validate university
+            const university = document.getElementById('university');
+            if (university.value.trim() === '') {
+                isValid = false;
+                university.classList.add('invalid');
+                document.getElementById('universityError').textContent = 'Az egyetem neve megadása kötelező.';
+            }
+
+            // Validate faculty
+            const faculty = document.getElementById('faculty');
+            if (faculty.value.trim() === '') {
+                isValid = false;
+                faculty.classList.add('invalid');
+                document.getElementById('facultyError').textContent = 'A kar neve megadása kötelező.';
+            }
+
+            // Validate major
+            const major = document.getElementById('major');
+            if (major.value.trim() === '') {
+                isValid = false;
+                major.classList.add('invalid');
+                document.getElementById('majorError').textContent = 'A szak neve megadása kötelező.';
+            }
+
+            // Validate student ID
+            const studentId = document.getElementById('studentId');
+            if (!/^\d{11}$/.test(studentId.value)) {
+                isValid = false;
+                studentId.classList.add('invalid');
+                document.getElementById('studentIdError').textContent = 'A diákigazolvány számnak pontosan 11 számjegyből kell állnia.';
+            }
+
+            // Validate terms
+            const terms = document.getElementById('terms');
+            if (!terms.checked) {
+                isValid = false;
+                document.getElementById('termsError').textContent = 'Az adatkezelési szabályzat elfogadása kötelező.';
+            }
+
+            if (isValid) {
+                alert('Űrlap sikeresen elküldve!');
+                // Optionally, submit the form here
+            }
+        });
+    </script>
+</body>
+</html>

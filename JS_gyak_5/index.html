@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animáció és Táblázat</title>
+    <style>
+        /* Kép alapstílusok */
+        #image {
+            width: 200px;
+            height: 200px;
+            border: 2px solid black;
+            opacity: 1;
+            transition: all 0.5s ease; /* Animáció */
+        }
+
+        /* Táblázat alapstílusok */
+        table {
+            border-collapse: collapse;
+            width: 50%;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        /* Táblázat sor hover */
+        tr:hover {
+            border: 3px solid red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Animáció és Táblázat</h1>
+
+    <!-- Kép animáció -->
+    <h2>Kép animáció</h2>
+    <img id="image" src="picture.png" alt="Placeholder Image">
+    <br>
+    <button id="animateButton">Animáció indítása</button>
+
+    <!-- Táblázat -->
+    <h2>Táblázat</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Név</th>
+                <th>Kor</th>
+                <th>Város</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Kiss Péter</td>
+                <td>25</td>
+                <td>Budapest</td>
+            </tr>
+            <tr>
+                <td>Nagy Anna</td>
+                <td>30</td>
+                <td>Debrecen</td>
+            </tr>
+            <tr>
+                <td>Tóth Gábor</td>
+                <td>35</td>
+                <td>Szeged</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        // Kép animáció
+        const image = document.getElementById('image');
+        const animateButton = document.getElementById('animateButton');
+
+        animateButton.addEventListener('click', () => {
+            // Kép méretének növelése, keret és átlátszóság állítása
+            image.style.width = '300px';
+            image.style.height = '300px';
+            image.style.border = '5px solid blue';
+            image.style.opacity = '0.5';
+        });
+    </script>
+</body>
+</html>
