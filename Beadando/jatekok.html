@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Böngéssz különböző műfajú játékok és saját értékeléseink között.">
+  <title>Játékok | JátékTér</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#tartalom">Ugrás a tartalomra</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="JátékTér – főoldal"><span class="brand-mark" aria-hidden="true">J</span><span>JátékTér</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menü</button>
+    <nav id="main-nav" class="main-nav" aria-label="Fő navigáció">
+      <a href="index.html">Kezdőlap</a><a class="active" href="jatekok.html" aria-current="page">Játékok</a><a href="kategoriak.html">Kategóriák</a><a class="nav-cta" href="ertekeles.html">Értékelés írása</a>
+    </nav>
+  </header>
+
+  <main id="tartalom">
+    <section class="page-hero">
+      <p class="eyebrow">Játékajánló</p>
+      <h1>Válogass a játékok között</h1>
+      <p class="page-intro">Rövid, saját megfogalmazású ismertetők és egyéni pontszámok. A műfajszűrővel leszűkítheted a listát.</p>
+    </section>
+
+    <section class="section games-section">
+      <div class="filter-row">
+        <label for="category-filter">Szűrés műfaj szerint:</label>
+        <select id="category-filter">
+          <option value="all">Minden műfaj</option>
+          <option value="action">Akció</option>
+          <option value="rpg">Szerepjáték</option>
+          <option value="simulation">Szimuláció</option>
+          <option value="puzzle">Fejtörő</option>
+          <option value="racing">Verseny</option>
+          <option value="sandbox">Sandbox</option>
+        </select>
+        <span id="game-count" aria-live="polite">6 játék</span>
+      </div>
+
+      <div id="game-list" class="game-list">
+        <article class="game-card reveal" data-category="sandbox">
+          <p class="genre-label">Sandbox</p>
+          <h2>Minecraft</h2>
+          <p>Építés, felfedezés és túlélés egy blokkokból álló világban. Szabadon választható céljai miatt kezdőknek és kreatív játékosoknak is jó választás.</p>
+          <p class="score">JátékTér-pontszám: <strong>9,2 / 10</strong></p>
+        </article>
+        <article class="game-card reveal" data-category="action">
+          <p class="genre-label">Akció · roguelike</p>
+          <h2>Hades</h2>
+          <p>Gyors harcokból és új próbálkozásokból épül fel. Egy-egy menet rövid, a következő nekifutás mégis új kombinációkat hozhat.</p>
+          <p class="score">JátékTér-pontszám: <strong>9,1 / 10</strong></p>
+        </article>
+        <article class="game-card reveal" data-category="simulation">
+          <p class="genre-label">Szimuláció</p>
+          <h2>Stardew Valley</h2>
+          <p>Farmot fejleszthetsz, a környéket fedezheted fel, és megismerheted a közeli település lakóit. Kellemes választás nyugodtabb játékhoz.</p>
+          <p class="score">JátékTér-pontszám: <strong>9,4 / 10</strong></p>
+        </article>
+        <article class="game-card reveal" data-category="puzzle">
+          <p class="genre-label">Fejtörő</p>
+          <h2>Portal 2</h2>
+          <p>A feladványok a térrel és a lendülettel játszanak. A megoldás gyakran egyszerűnek tűnik, amíg rá nem jössz, honnan kell nézni.</p>
+          <p class="score">JátékTér-pontszám: <strong>9,5 / 10</strong></p>
+        </article>
+        <article class="game-card reveal" data-category="racing">
+          <p class="genre-label">Verseny</p>
+          <h2>Forza Horizon 5</h2>
+          <p>Változatos autókkal járhatod be a nyílt világú pályákat. Akkor is élvezhető, ha inkább a vezetés, mint a versenyzés érdekel.</p>
+          <p class="score">JátékTér-pontszám: <strong>8,7 / 10</strong></p>
+        </article>
+        <article class="game-card reveal" data-category="rpg">
+          <p class="genre-label">Szerepjáték</p>
+          <h2>Baldur's Gate 3</h2>
+          <p>Csapattal, döntésekkel és körökre osztott összecsapásokkal mesél el egy nagy kalandot. A történet alakulásába sok beleszólást ad.</p>
+          <p class="score">JátékTér-pontszám: <strong>9,6 / 10</strong></p>
+        </article>
+      </div>
+      <p class="rating-note">A pontszámok a JátékTér szerkesztőségi véleményei, nem a játékfejlesztők vagy kiadók értékelései.</p>
+    </section>
+  </main>
+
+</body>
+</html>

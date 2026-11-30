@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[magyar]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{url}
+
+\geometry{margin=2.5cm}
+\setstretch{1.15}
+\setlist[itemize]{itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{itemsep=2pt,topsep=4pt}
+
+\definecolor{codebackground}{HTML}{F1F4F7}
+\definecolor{codeborder}{HTML}{CBD4DC}
+\definecolor{codeblue}{HTML}{244E7A}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebackground},
+  frame=single,
+  rulecolor=\color{codeborder},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=codeblue,
+  urlcolor=codeblue,
+  pdftitle={JátékTér weboldal dokumentációja},
+  pdfauthor={},
+  pdfsubject={Webtechnológia beadandó}
+}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\Large Webtechnológia beadandó\par}
+  \vspace{2cm}
+  {\Huge\bfseries JátékTér\par}
+  \vspace{0.5cm}
+  {\LARGE Játékajánló és értékelő weboldal\par}
+  \vspace{2cm}
+  {\large Megvalósítási és felhasználói dokumentáció\par}
+  \vfill
+  {\large 2026\par}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\section{A projekt bemutatása}
+
+\subsection{A weboldal célja}
+
+A JátékTér egy magyar nyelvű, általános videojáték-ajánló oldal. Célja, hogy néhány ismert játékot röviden bemutasson, műfaj szerint csoportosítson, és lehetőséget adjon a látogatónak egy saját pontszámot tartalmazó értékelés összeállítására. A felület tanulmányi célra készült, egyszerű felépítésű, és nem igényel regisztrációt vagy külön kiszolgálóprogramot.
+
+A weboldal nem közöl hivatalos kritikákat vagy fejlesztői értékeléseket. A játékok mellett megjelenő pontszámok a JátékTér saját, szubjektív ajánlói értékei. Az értékelő űrlap bemutató funkció: beküldésekor helyben visszajelzést jelenít meg, de nem küldi el és nem tárolja az adatokat.
+
+\subsection{Célközönség és használati mód}
+
+Az oldal azoknak szól, akik új játékot keresnek, vagy gyorsan szeretnének tájékozódni az eltérő műfajokról. A rövid leírások nem helyettesítik a részletes teszteket; arra szolgálnak, hogy az olvasó eldönthesse, melyik játék leírását nézze meg először. A kategóriák oldala összefoglalja a műfajok fő jellemzőit, a játéklista pedig egyetlen helyen teszi böngészhetővé az ajánlókat.
+
+A látogatás menete egyszerű:
+\begin{enumerate}
+  \item A kezdőlap röviden bemutatja az oldalt és kiemel néhány játékot.
+  \item A látogató a Játékok oldalon végigböngészheti, illetve műfaj szerint szűrheti a listát.
+  \item A Kategóriák oldal táblázatban és rövid leírásokkal ismerteti a műfajokat.
+  \item Az Értékelés írása oldalon kitöltheti a helyi bemutató űrlapot.
+\end{enumerate}
+
+\subsection{A projekt fájljai}
+
+A weboldal a \path{Beadando} könyvtárban található. A négy különálló HTML-oldal közös stíluslapot és JavaScript-fájlt használ. Ez a dokumentáció szándékosan a repository gyökérmappájában található, nem a beadandó könyvtárában.
+
+\begin{itemize}
+  \item \path{Beadando/index.html} – kezdőlap és kiemelt ajánlók.
+  \item \path{Beadando/jatekok.html} – a játéklista és műfajszűrő.
+  \item \path{Beadando/kategoriak.html} – műfajismertetők, táblázat és listák.
+  \item \path{Beadando/ertekeles.html} – játékértékelő űrlap.
+  \item \path{Beadando/style.css} – a közös külső stíluslap.
+  \item \path{Beadando/script.js} – a navigáció, szűrés és űrlap működése.
+\end{itemize}
+
+\section{Oldalak és felhasználói felület}
+
+\subsection{Közös navigáció}
+
+Mind a négy oldalon azonos fejléc és navigációs menü található. A JátékTér név a kezdőlapra mutat, a menüpontok pedig közvetlenül elérik a kezdőlapot, a játéklistát, a kategóriákat és az értékelő űrlapot. Az aktuális oldalt a menüben eltérő háttérszín és az \texttt{aria-current} attribútum jelzi.
+
+Keskeny képernyőn a teljes menüsor helyett egy Menü gomb jelenik meg. A gomb megnyomásakor a JavaScript kinyitja vagy becsukja a navigációt, és az \texttt{aria-expanded} értékével közli annak állapotát. A fejléc előtt elhelyezett „Ugrás a tartalomra” hivatkozás billentyűzetet használóknak teszi lehetővé, hogy a menü átugrásával rögtön a fő tartalomhoz lépjenek.
+
+\subsection{Kezdőlap}
+
+A \path{index.html} oldal bevezető szöveggel és egy gaming témájú illusztrációval fogadja a látogatót. A két fő hivatkozás a játéklistához, illetve a műfajok áttekintéséhez vezet. A kezdőlapon három kiemelt játék található: a Portal 2, a Stardew Valley és a Hades. Mindegyiknél szerepel a kategória, egy rövid ajánló és egy tízes skálán megadott szerkesztőségi érték.
+
+Az oldal végén található kiemelt rész az értékelő űrlapra irányít. A kezdőlapi pontszámok melletti magyarázat egyértelművé teszi, hogy ezek nem hivatalos játékpontszámok. A tartalmi kép általános gaming illusztráció, nem egy konkrét játék képernyőképe.
+
+\subsection{Játéklista és műfajszűrő}
+
+A \path{jatekok.html} oldalon hat játék szerepel: Minecraft, Hades, Stardew Valley, Portal 2, Forza Horizon 5 és Baldur's Gate 3. A kártyákon rövid ismertető, kategóriacímke és saját pontszám olvasható. A leírások a játék jellegét foglalják össze, nem próbálnak minden részletre kiterjedő ismertetőt adni.
+
+A lista fölötti választómező a hat kategória egyikére szűr: akció, szerepjáték, szimuláció, fejtörő, verseny vagy sandbox. A „Minden műfaj” visszaállítja a teljes listát. A szűrő mellett látható számláló jelzi, hány játék látszik éppen. A szűrés oldalbetöltés és adatbázis nélkül, a böngészőben történik.
+
+\subsection{Kategóriák}
+
+A \path{kategoriak.html} hat rövid műfajleírást ad: akció, szerepjáték, szimuláció, fejtörő, verseny és sandbox. Minden leírás egy példajátékra hivatkozik. A táblázat ugyanezt az információt tömör, összehasonlítható formában jeleníti meg: megadja a kategóriát, a jellemző játékélményt és egy ajánlott címet.
+
+Az oldal egy számozott listában egyszerű választási javaslatot, egy felsorolásban pedig a weboldal tartalmának rövid összegzését is tartalmazza. A táblázatot körülvevő görgethető elem keskeny képernyőn is használhatóvá teszi az adatokat.
+
+\subsection{Értékelő űrlap}
+
+A \path{ertekeles.html} oldalon a felhasználó becenevet, e-mail-címet, játékot, utolsó játékdátumot és 1--5 közötti értékelést adhat meg. A további mezők között színválasztó, spoilermentességet jelölő jelölőnégyzet és legfeljebb 500 karakteres szöveges értékelés található. Az elfogadást jelölő négyzet kötelező, mert ez erősíti meg, hogy a látogató tisztában van a bemutató jelleggel.
+
+Az Értékelés beküldése gomb ellenőrzi a kötelező mezőket. Hiba esetén az érintett mező mellett megjelenik a konkrét hibaüzenet, az érvénytelen mező piros keretet kap, és a fókusz az első hibás mezőre kerül. Sikeres kitöltéskor a lap a megadott névvel, játékkal és pontszámmal készít visszajelzést. Az Űrlap törlése gomb törli a beírt adatokat és az esetleges hibaüzeneteket.
+
+\section{HTML-szerkezet}
+
+\subsection{Szemantikus elemek és navigáció}
+
+Az oldalak közös szerkezetét a HTML5 szemantikus elemei adják. A \texttt{header} tartalmazza a márkanevet és a navigációt, a \texttt{main} fogja össze az adott oldal fő tartalmát, a \texttt{section} elemek pedig különálló tartalmi részeket jelölnek. A játékleírások és kategóriakártyák önálló \texttt{article} elemek. Ezek a címkézett elemek áttekinthetőbbé teszik a dokumentumot, és a böngésző, illetve a kisegítő technológiák számára is értelmezhető struktúrát adnak.
+
+A címek hierarchikusan épülnek fel: az oldal főcíme \texttt{h1}, az alrészek címei \texttt{h2}, a kezdőlapi kártyák címei pedig \texttt{h3} elemek. A képekhez tartalmat leíró \texttt{alt} szöveg tartozik. A navigációs elemek és a tartalmi hivatkozások hagyományos HTML-linkek, ezért JavaScript nélkül is használhatók.
+
+\subsection{A beadandóban szereplő HTML-elemek}
+
+A projektben megtalálható a követelményben megadott többféle tartalmi és űrlapelem:
+\begin{itemize}
+  \item szöveges bekezdések, címsorok, \texttt{div} és \texttt{span} elemek;
+  \item képek alternatív szöveggel és belső, illetve külső hivatkozások;
+  \item fejlécsorral, felirattal és adatsorokkal rendelkező táblázat;
+  \item számozott és számozatlan lista;
+  \item egysoros szöveges mező, e-mail mező, dátumválasztó és legördülő lista;
+  \item több soros értékelőmező, rádiógombok és jelölőnégyzetek;
+  \item színválasztó, beküldő- és törlőgomb.
+\end{itemize}
+
+A játékok műfaji azonosítására a \texttt{data-category} attribútum szolgál. Például egy játék kártyáján a \texttt{data-category="puzzle"} érték jelöli a fejtörő kategóriát. A JavaScript ezt az attribútumot használja a szűrés során, így a megjelenített címke és a működési kategória egymástól külön kezelhető.
+
+\begin{lstlisting}
+<article class="game-card reveal" data-category="puzzle">
+  <h2>Portal 2</h2>
+</article>
+\end{lstlisting}
+
+\subsection{Oldalak közötti konzisztencia}
+
+A közös menü minden oldalon azonos neveket és célhivatkozásokat használ, miközben az éppen kiválasztott oldalt külön jelöli. A CSS és a JavaScript minden HTML-oldalon ugyanazzal a fájlnévvel kapcsolódik be, ezért a közös felület módosítását nem kell oldalanként külön megvalósítani. Az oldalak külön is megnyithatók, a navigációs hivatkozások pedig relatív útvonalakat használnak.
+
+\section{CSS és megjelenés}
+
+\subsection{Színek, betűk és elrendezés}
+
+A megjelenés egyszerű, bevezető webtechnológiai kurzushoz illő. A betűtípus az operációs rendszer által biztosított Arial/Helvetica sans-serif család, így nincs szükség külső betűkészlet letöltésére. A világosszürke-kékes háttér, a sötét szöveg és a visszafogott kék címek biztosítják a kontrasztot. A kártyák és táblázatok fehér háttéren, vékony szegéllyel jelennek meg.
+
+A közös fejléc és a fő tartalmi szakaszok legfeljebb 1700 pixel szélesek. Ez a széles asztali kijelzőkön csökkenti a túl nagy oldalsó üres területeket, miközben kisebb képernyőn a tartalom a rendelkezésre álló helyhez igazodik. A játéklista és a kategóriakártyák rácsos elrendezést használnak; az értékelő oldalon a magyarázó rész és az űrlap egymás mellett található.
+
+\subsection{Külső, beágyazott és soron belüli stílus}
+
+A legtöbb szabály a \path{Beadando/style.css} fájlban található. Ez tartalmazza a közös fejléc, a navigáció, a tartalmi rácsok, a táblázat és az űrlap stílusát. A kezdőlapon egy \texttt{style} elem külön formázza a kiemelt részt, továbbá egy bekezdésen a \texttt{style} attribútum is megjelenik. Így a projekt a külső stíluslap mellett a beágyazott és soron belüli CSS használatát is bemutatja.
+
+Az osztályalapú szabályok többek között a \texttt{.game-card}, \texttt{.feature-card}, \texttt{.button} és \texttt{.signup-form} elemeket formázzák. Az azonosító alapú szelektorok például a \texttt{\#game-count} számlálót és a \texttt{\#rating-form} fejlécét célozzák. Az űrlap hibás mezői az \texttt{aria-invalid} attribútum beállításakor piros keretet kapnak.
+
+\subsection{Reszponzív viselkedés és animáció}
+
+A stíluslap média lekérdezésekkel alkalmazkodik a képernyőmérethez. 700 pixel alatt a menü gombbal nyitható le, a kétoszlopos űrlaprész egymás alá kerül, a kártyarács pedig egyoszlopossá válik. 701 és 1000 pixel között a játék- és kategóriakártyák két oszlopban jelennek meg, nagyobb kijelzőn három oszlop áll rendelkezésre.
+
+\begin{lstlisting}
+@media (max-width: 700px) {
+  .game-list,
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+}
+\end{lstlisting}
+
+A kártyák megjelenése enyhe átlátszóság-átmenetet használ. A sikeres űrlapüzenet rövid beúszó/előjövő animációt kap. A \texttt{prefers-reduced-motion} beállítás figyelembevételével a rendszer csökkentett mozgást kérő felhasználóknál az animációk és átmenetek minimális időre rövidülnek.
+
+\section{JavaScript-funkciók}
+
+\subsection{Közös viselkedések}
+
+A \path{Beadando/script.js} fájl mind a négy HTML-oldalhoz csatolva van, de az oldal-specifikus részek csak akkor futnak le, ha a hozzájuk szükséges elemek megtalálhatók. Emiatt a játéklista szűrője nem okoz hibát a kezdőlapon, az űrlap ellenőrzése pedig nem fut le más oldalakon.
+
+A mobilmenü gombja a menü nyitott állapotát a \texttt{aria-expanded} attribútumban is frissíti. A \texttt{figure} elemek képei – a kiemelt kezdőlapi kép kivételével – lusta betöltést használnak. A \texttt{.reveal} osztályú elemek rövid késleltetés után láthatóvá válnak; a késleltetés sorrendje a DOM-ban elfoglalt pozíciójukból adódik.
+
+\subsection{Kategóriaszűrés}
+
+A játéklista JavaScriptje a \texttt{\#category-filter} választómezőre és a \texttt{.game-card} kártyákra támaszkodik. A választómező változásakor a program végiglépked a játékokon. Ha a kiválasztott kategória egyezik a kártya \texttt{data-category} értékével, a kártya látható marad; egyébként a \texttt{hidden} attribútum elrejti. Az „all” érték minden kártyát megjelenít.
+
+A látható elemek számát a kód összeszámolja, majd frissíti a \texttt{\#game-count} tartalmát. A számláló \texttt{aria-live="polite"} attribútuma segíti, hogy a változás kisegítő technológiákkal is észlelhető legyen. A művelet nem változtatja meg az eredeti HTML-adatokat, csak a kártyák láthatóságát.
+
+\begin{lstlisting}
+const selectedCategory = categoryFilter.value;
+
+gameCards.forEach((card) => {
+  const isVisible = selectedCategory === "all" ||
+    card.dataset.category === selectedCategory;
+  card.hidden = !isVisible;
+});
+\end{lstlisting}
+
+\subsection{Űrlap-ellenőrzés és visszajelzés}
+
+Az űrlap \texttt{novalidate} attribútuma lehetővé teszi, hogy az egyedi JavaScript-ellenőrzés jelenítse meg a mezőnkénti magyar nyelvű hibaüzeneteket. A beküldés kezelője megakadályozza az oldal újratöltését, majd ellenőrzi az alábbiakat:
+\begin{itemize}
+  \item a név legalább két karakter hosszú legyen a szélső szóközök eltávolítása után;
+  \item az e-mail-cím illeszkedjen egy alapvető címformátumot ellenőrző mintára;
+  \item legyen kiválasztva egy játék;
+  \item a dátum legyen érvényes, és ne legyen későbbi a mai napnál;
+  \item legyen kiválasztva egy 1--5 közötti érték;
+  \item a látogató jelölje be a bemutató jelleget megerősítő négyzetet.
+\end{itemize}
+
+Az egyes ellenőrzések külön hibaelemet frissítenek. A hibás mező \texttt{aria-invalid="true"} attribútumot kap; javításkor ez az attribútum és az üzenet eltűnik. Ha több hiba van, az első hibás mezőre kerül a fókusz. Sikeres ellenőrzéskor a program \texttt{document.createElement} segítségével új bekezdést készít, beállítja annak szövegét, majd a státuszterületbe helyezi. A szöveg \texttt{textContent} használatával kerül be, így a felhasználó által megadott tartalom egyszerű szöveg marad.
+
+A sikeres üzenet kizárólag a megnyitott oldalon jelenik meg. Nincs hálózati beküldés, szerveroldali feldolgozás vagy tartós adattárolás. Az űrlap visszaállító eseménye törli a mezőhibákat és a korábbi visszajelzést.
+
+\begin{lstlisting}
+if (message) {
+  input.setAttribute("aria-invalid", "true");
+} else {
+  input.removeAttribute("aria-invalid");
+}
+error.textContent = message;
+\end{lstlisting}
+
+\subsection{Könyvtárfüggőségek}
+
+A projekt nem használ jQueryt, keretrendszert, csomagkezelőt vagy külső JavaScript-könyvtárat. A JavaScript a böngésző beépített DOM API-jaira, eseménykezelőire és időzítőire épül. Ez a megoldás kevés fájllal futtathatóvá teszi az oldalt, és jól áttekinthetően szemlélteti az alapvető JavaScript-műveleteket.
+
+\section{Használat és ellenőrzés}
+
+\subsection{A weboldal megnyitása}
+
+Az oldalak helyben is megnyithatók: a \path{Beadando/index.html} fájl böngészőbe töltése után a menüvel lehet továbblépni a többi oldalra. A képek külső, HTTPS-alapú kép-URL-ekről töltődnek be, ezért megjelenítésükhöz internetkapcsolat szükséges. A HTML-, CSS- és JavaScript-fájlok helyben működnek; buildelésre vagy telepítésre nincs szükség.
+
+\subsection{Végrehajtott ellenőrzések}
+
+A projekt átnézésekor ellenőriztem, hogy mind a négy HTML-oldal elérhető-e, és a bennük szereplő helyi hivatkozások létező fájlokra mutatnak-e. A \texttt{node --check Beadando/script.js} parancs hibamentesen lefutott, a CSS diff ellenőrzése sem jelzett whitespace hibát.
+
+Böngészőben kipróbáltam a játéklista szűrőjét: a fejtörő kategória kiválasztásakor egy kártya maradt látható. Az értékelő űrlapot először hiányos adatokkal küldtem be; a mezők mellett megjelentek a hibák. Ezután érvényes névvel, e-mail-címmel, játékkal, korábbi dátummal, pontszámmal és elfogadással sikeres visszajelzést adott. A képek URL-jei elérhetők voltak, és a böngészőben betöltődtek.
+
+\subsection{Ismert korlátozások}
+
+Az értékelések nem kerülnek megosztásra vagy elmentésre, ezért az oldal jelenlegi állapotában nem működik közösségi értékelőrendszerként. A játékok és az értékek statikus HTML-tartalmak; új játék felvételéhez a játéklista és szükség esetén a kategóriaoldal módosítása szükséges. A képek külső szolgáltatótól töltődnek be, így internet nélkül a szöveges tartalom megmarad, de a képek nem feltétlenül láthatók.
+
+\section{Összefoglalás}
+
+A JátékTér négyoldalas, magyar nyelvű játékajánló. A projekt szemlélteti a szemantikus HTML-elemek, az űrlapmezők, a táblázatok, listák és hivatkozások használatát. A külső és beágyazott CSS egyszerű, reszponzív megjelenést biztosít, a JavaScript pedig mobilmenüt, kategóriaszűrést, animációt, validálást és dinamikusan létrehozott sikerüzenetet ad hozzá.
+
+A weboldal szándékosan statikus, nincs hozzá adatbázis vagy szerveroldali komponens. Ez a felépítés a beadandó témájához illeszkedik, és a működés alapvető részeit a böngészőben, külön telepítés nélkül teszi kipróbálhatóvá.
+
+\end{document}

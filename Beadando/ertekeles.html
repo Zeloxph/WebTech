@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Oszd meg a saját videojáték-értékelésedet a JátékTér oldalon.">
+  <title>Értékelés írása | JátékTér</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#tartalom">Ugrás a tartalomra</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="JátékTér – főoldal"><span class="brand-mark" aria-hidden="true">J</span><span>JátékTér</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menü</button>
+    <nav id="main-nav" class="main-nav" aria-label="Fő navigáció">
+      <a href="index.html">Kezdőlap</a><a href="jatekok.html">Játékok</a><a href="kategoriak.html">Kategóriák</a><a class="nav-cta active" href="ertekeles.html" aria-current="page">Értékelés írása</a>
+    </nav>
+  </header>
+
+  <main id="tartalom">
+    <section class="page-hero signup-hero">
+      <p class="eyebrow">Játékos vélemények</p>
+      <h1>Értékeld a kedvencedet!</h1>
+      <p class="page-intro">Töltsd ki az űrlapot, és oszd meg a benyomásaidat. Ez bemutató űrlap: az adatokat a böngésző nem továbbítja és nem tárolja.</p>
+    </section>
+
+    <section class="section form-section">
+      <div class="form-aside">
+        <h2>Nem csak a pontszám számít</h2>
+        <p>Pár mondat arról, mi tetszett vagy mi volt nehéz, sokat segíthet annak, aki még nem ismeri a játékot.</p>
+        <img src="https://images.unsplash.com/photo-1786989906323-2d5016760f21?q=80&amp;w=900&amp;auto=format&amp;fit=crop" alt="Retro játék a képernyőn és két kontroller" class="form-aside-image" loading="lazy">
+      </div>
+
+      <form id="rating-form" class="signup-form" novalidate>
+        <div class="form-heading"><span class="form-step">JÁTÉKTÉR · ÉRTÉKELÉS</span><h2>Játékos adatlap</h2></div>
+        <div class="field-row">
+          <div class="form-field">
+            <label for="player-name">Név vagy becenév <span>*</span></label>
+            <input id="player-name" name="playerName" type="text" placeholder="pl. PixelHunter" required minlength="2" aria-describedby="name-error">
+            <small class="field-error" id="name-error"></small>
+          </div>
+          <div class="form-field">
+            <label for="player-email">E-mail-cím <span>*</span></label>
+            <input id="player-email" name="email" type="email" placeholder="nev@example.com" required aria-describedby="email-error">
+            <small class="field-error" id="email-error"></small>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="game-choice">Melyik játékot értékeled? <span>*</span></label>
+          <select id="game-choice" name="game" required aria-describedby="game-error">
+            <option value="">Válassz játékot</option>
+            <option>Minecraft</option>
+            <option>Hades</option>
+            <option>Stardew Valley</option>
+            <option>Portal 2</option>
+            <option>Forza Horizon 5</option>
+            <option>Baldur's Gate 3</option>
+            <option>Egyéb játék</option>
+          </select>
+          <small class="field-error" id="game-error"></small>
+        </div>
+        <div class="form-field">
+          <label for="played-date">Mikor játszottál vele utoljára? <span>*</span></label>
+          <input id="played-date" name="playedDate" type="date" required aria-describedby="date-error">
+          <small class="field-error" id="date-error"></small>
+        </div>
+        <fieldset class="form-field choice-field" aria-describedby="rating-error">
+          <legend>Hány pontot adnál rá? <span>*</span></legend>
+          <div class="choice-options">
+            <label class="choice-card"><input type="radio" name="rating" value="1" required><span>1</span></label>
+            <label class="choice-card"><input type="radio" name="rating" value="2"><span>2</span></label>
+            <label class="choice-card"><input type="radio" name="rating" value="3"><span>3</span></label>
+            <label class="choice-card"><input type="radio" name="rating" value="4"><span>4</span></label>
+            <label class="choice-card"><input type="radio" name="rating" value="5"><span>5</span></label>
+          </div>
+          <small class="field-error" id="rating-error"></small>
+        </fieldset>
+        <div class="field-row field-row-align">
+          <div class="form-field">
+            <label for="favorite-color">Milyen szín illik ehhez a játékhoz?</label>
+            <div class="color-input-wrap"><input id="favorite-color" name="favoriteColor" type="color" value="#315d91"><span>Válassz színt</span></div>
+          </div>
+          <label class="check-card" for="spoiler-free"><input id="spoiler-free" name="spoilerFree" type="checkbox"><span>Az értékelésem nem tartalmaz spoilert.</span></label>
+        </div>
+        <div class="form-field">
+          <label for="review-text">Rövid értékelés</label>
+          <textarea id="review-text" name="review" rows="4" placeholder="Mi tetszett benne? Kinek ajánlanád?" maxlength="500"></textarea>
+          <small class="field-hint">Legfeljebb 500 karakter.</small>
+        </div>
+        <div class="form-field consent-field">
+          <label class="check-card" for="rating-consent"><input id="rating-consent" name="consent" type="checkbox" required aria-describedby="consent-error"><span>Tudomásul veszem, hogy ez csak bemutató űrlap, és kérem a visszajelzés megjelenítését. <strong>*</strong></span></label>
+          <small class="field-error" id="consent-error"></small>
+        </div>
+        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+        <div class="form-buttons">
+          <button class="button submit-button" type="submit">Értékelés beküldése</button>
+          <button class="button button-secondary" type="reset">Űrlap törlése</button>
+        </div>
+        <p class="form-footnote">A pontszám csak a böngészőben jelenik meg, nem kerül elmentésre.</p>
+      </form>
+    </section>
+  </main>
+
+</body>
+</html>
